@@ -10,6 +10,7 @@ def home():
     return render_template("skeleton.html")
 
 
+
 @app.route("/add-problem", methods=["POST"]) # only responds to POST requests
 def add_problem():
     data= request.get_json() # parses the incoming JSON body into a Python dict
@@ -21,9 +22,12 @@ def add_problem():
         return jsonify({"error": "All fields are required"}), 400
 
     conn= get_connection() # open a connection to tracker.db
-    insert_problems(conn,name,topic, difficulty, str(date.today())) # insert into SQL
-
+    try: 
+        insert_problems(conn,name,topic, difficulty, str(date.today())) # insert into SQL
+    finally:
+        conn.close()
     return jsonify({"message": "Problem added succesfully"})# send a JSON response back
+
 
 @app.route("/get-problems", methods= ["GET"])
 def get_problems():

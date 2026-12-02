@@ -3,11 +3,13 @@ import { useEffect } from 'react'
 import './App.css'
 import ProblemList from './components/ProblemList'
 import Header from './components/Header'
+import AddProblem from './components/AddProblem'
 
 function App() {
   const[problems, setProblems]= useState([])
   const [loading, setLoading]= useState(true)
   const [error, setError]= useState(false)
+  
 
   function loadProblems(){
     fetch("/get-problems")
@@ -43,6 +45,7 @@ function App() {
   return (
     <>
       <Header onTitleClick={loadProblems}/>
+      <AddProblem refreshProblems={loadProblems}/>
       <section id="center">
         {content}
       </section>
