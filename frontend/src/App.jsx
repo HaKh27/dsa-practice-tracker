@@ -4,6 +4,7 @@ import './App.css'
 import ProblemList from './components/ProblemList'
 import Header from './components/Header'
 import AddProblem from './components/AddProblem'
+import SearchBar from './components/SearchBar'
 
 function App() {
   const[problems, setProblems]= useState([])
@@ -27,6 +28,20 @@ function App() {
     
   }
 
+  function searchProblem(searchName){
+      fetch(`/search-by-name?partial=${searchName}`)
+      .then(res=>res.json())
+      .then(data=> {
+          setProblems(data);
+      })
+
+      .catch((err)=>{
+        setError(true);
+        setLoading(false);
+      
+      });
+  }
+
   useEffect(()=>{
     loadProblems()
     
@@ -46,6 +61,7 @@ function App() {
     <>
       <Header onTitleClick={loadProblems}/>
       <AddProblem refreshProblems={loadProblems}/>
+      <SearchBar searchProblem={searchProblem}/>
       <section id="center">
         {content}
       </section>

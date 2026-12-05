@@ -67,9 +67,12 @@ def edit_topic():
 def search_by_name():
     conn=get_connection()
     partial=request.args.get("partial")
-    result= find_by_name_sql(conn,partial)
-    data = [{"id":r[0],"name":r[1],"topic":r[2], "difficulty":r[3],"last_reviewed": r[4]} for r in result]
-    return jsonify(data)
+    try:
+        result= find_by_name_sql(conn,partial)
+        data = [{"id":r[0],"name":r[1],"topic":r[2], "difficulty":r[3],"last_reviewed": r[4]} for r in result]
+        return jsonify(data)
+    finally:
+        conn.close()
 
 @app.route("/search-by-topic", methods=["GET"])
 def search_by_topic():
