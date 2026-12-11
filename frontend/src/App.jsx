@@ -5,12 +5,13 @@ import ProblemList from './components/ProblemList'
 import Header from './components/Header'
 import AddProblem from './components/AddProblem'
 import SearchBar from './components/SearchBar'
+import FilterProblem from './components/FilterProblem'
 
 function App() {
   const[problems, setProblems]= useState([])
   const [loading, setLoading]= useState(true)
   const [error, setError]= useState(false)
-  
+
 
   function loadProblems(){
     fetch("/get-problems")
@@ -42,6 +43,17 @@ function App() {
       });
   }
 
+  function filterProblem(topic,difficulty,review){
+    fetch(`/filter-problems?topics=${topic}&difficulties=${difficulty}&needs_review=${review}`)
+    .then(res=>res.json())
+    .then(data=> {
+      setProblems(data)
+      
+
+    })
+
+  }
+
   useEffect(()=>{
     loadProblems()
     
@@ -62,6 +74,7 @@ function App() {
       <Header onTitleClick={loadProblems}/>
       <AddProblem refreshProblems={loadProblems}/>
       <SearchBar searchProblem={searchProblem}/>
+      <FilterProblem filterProblem={filterProblem} />
       <section id="center">
         {content}
       </section>

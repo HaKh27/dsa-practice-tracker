@@ -100,14 +100,17 @@ def update_field():
 def filter_difficulty():
     conn=get_connection()
     value= request.args.getlist("value")
-    if value: 
-        result= filter_by_difficulty(conn,value)
+    try: 
+        if value: 
+            result= filter_by_difficulty(conn,value)
 
-    else: 
-        result= get_all_problems(conn)
-    
-    data = [{"id":r[0],"name":r[1],"topic":r[2], "difficulty":r[3],"last_reviewed": r[4]} for r in result]
-    return jsonify(data)
+        else: 
+            result= get_all_problems(conn)
+
+        data = [{"id":r[0],"name":r[1],"topic":r[2], "difficulty":r[3],"last_reviewed": r[4]} for r in result]
+        return jsonify(data)
+    finally:
+        conn.close()
 
 @app.route("/filter-problems", methods=["GET"])
 def filter_problem():
@@ -116,18 +119,26 @@ def filter_problem():
     topics= request.args.getlist("topics")
     needs_review= request.args.get("needs_review")=="true" 
 
-    result= filter_problems(conn, difficulties, topics,needs_review)
+    try: 
+        result= filter_problems(conn, difficulties, topics,needs_review)
+        data = [{"id":r[0],"name":r[1],"topic":r[2], "difficulty":r[3],"last_reviewed": r[4]} for r in result]
+        return jsonify(data)
+    finally:
+        conn.close()
 
-    data = [{"id":r[0],"name":r[1],"topic":r[2], "difficulty":r[3],"last_reviewed": r[4]} for r in result]
-    return jsonify(data)
+
 
 
 @app.route("/distinct-topic", methods=["GET"])
 def distinct_topics():
     conn= get_connection()
-    result= get_distinct_topics(conn)
-    data = [r[0] for r in result]
-    return jsonify(data)
+    try:
+        result= get_distinct_topics(conn)
+        data = [r[0] for r in result]
+        return jsonify(data)
+    finally:
+        conn.close()
+
 
 @app.route("/reviewed", methods=["GET"])
 def reviewed():
