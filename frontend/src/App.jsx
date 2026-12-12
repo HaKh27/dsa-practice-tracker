@@ -44,12 +44,12 @@ function App() {
   }
 
   function filterProblem(topic,difficulty,review){
-    fetch(`/filter-problems?topics=${topic}&difficulties=${difficulty}&needs_review=${review}`)
+    const topicQuery= topic.map((t)=>`topics=${t}`).join("&")
+    const difficultyQuery= difficulty.map((d)=>`difficulties=${d}`).join("&")
+    fetch(`/filter-problems?${topicQuery}&${difficultyQuery}&needs_review=${review}`)
     .then(res=>res.json())
     .then(data=> {
       setProblems(data)
-      
-
     })
 
   }
