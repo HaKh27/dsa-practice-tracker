@@ -95,6 +95,8 @@ def update_field():
         return jsonify({"message":"field updated"})
     except ValueError as e:
         return jsonify({"error": str(e)}),400
+    finally:
+        conn.close()
 
 @app.route("/filter-difficulty", methods=["GET"])
 def filter_difficulty():

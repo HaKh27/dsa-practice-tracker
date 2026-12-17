@@ -54,6 +54,19 @@ function App() {
 
   }
 
+  function updateField(field, id, value){
+    fetch("/update-field", {
+            method:"PUT",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({field, id, value})
+        })
+    .then(res=>res.json())
+    .then(data=>{
+      loadProblems()
+    })
+
+  }
+
   useEffect(()=>{
     loadProblems()
     
@@ -66,7 +79,11 @@ function App() {
     content= <p>something went wrong</p>;
   }
   else{
-    content= <ProblemList problems={problems} />
+    content= <ProblemList 
+              problems={problems} 
+              updateField={updateField}
+              
+              />
   }
 
   return (

@@ -7,11 +7,17 @@ export const fakeProblems=[
 
 
 
-function ProblemList({problems}){
+function ProblemList({problems, updateField}){
     
     return(
         <ul>
-            {problems.map((p)=><li key={p.id}>{p.name}--{p.topic}--{p.difficulty}--{p.last_reviewed}</li>)}
+            {problems.map((p)=>
+                <ProblemRow 
+                    problem={p} 
+                    updateField={updateField} 
+                    key={p.id}>
+                </ProblemRow>
+            )}
         </ul>
     )
 }
