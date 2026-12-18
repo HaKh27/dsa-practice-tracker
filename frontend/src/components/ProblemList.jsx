@@ -6,6 +6,7 @@ export const fakeProblems=[
 ]   
 
 
+import ProblemRow from "./ProblemRow";
 
 function ProblemList({problems, updateField}){
     
