@@ -1,5 +1,5 @@
 import EditableField from "./EditableField";
-
+import DatePicker from "./DatePicker";
 function ProblemRow({problem, updateField}){
    
 
@@ -9,7 +9,7 @@ function ProblemRow({problem, updateField}){
         <EditableField id={problem.id} start={problem["topic"]} field={"topic"} updateField={updateField}/>
         <EditableField id={problem.id} start= {problem["difficulty"]} field={"difficulty"} updateField={updateField}/>
         
-        <span>{problem.last_reviewed}</span>
+        <DatePicker id={problem.id} start={problem["last_reviewed"]} updateField={updateField}/>
         </>
        
     )
