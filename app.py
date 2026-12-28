@@ -44,15 +44,18 @@ def get_needs_review():
     data = [{"id":r[0],"name":r[1],"topic":r[2], "difficulty":r[3],"last_reviewed": r[4]} for r in result]
     return jsonify(data)
 
-@app.route("/delete-problem", methods=["POST"])
+@app.route("/delete-problem", methods=["DELETE"])
 def delete_problem():
     data=request.get_json()
     id=data["id"]
 
     conn=get_connection()
-    delete_problem_sql(conn,id)
-    return jsonify({"message": "Problem delete succesfully"})# send a JSON response back
-
+    try:
+        delete_problem_sql(conn,id)
+        return jsonify({"message": "Problem delete succesfully"})# send a JSON response back
+    finally:
+        conn.close()
+        
 @app.route("/edit-topic", methods=["PUT"])
 def edit_topic():
     data=request.get_json()

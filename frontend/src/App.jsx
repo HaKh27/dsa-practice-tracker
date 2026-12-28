@@ -59,12 +59,24 @@ function App() {
             method:"PUT",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({field, id, value})
-        })
+    })
     .then(res=>res.json())
     .then(data=>{
       loadProblems()
     })
 
+  }
+
+  function deleteProblem(id){
+    fetch("/delete-problem", {
+            method:"DELETE",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({id})
+    })
+    .then(res=>res.json())
+    .then(data=>{
+      loadProblems()
+    })
   }
 
   useEffect(()=>{
