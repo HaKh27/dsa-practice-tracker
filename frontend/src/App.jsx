@@ -94,7 +94,7 @@ function App() {
     content= <ProblemList 
               problems={problems} 
               updateField={updateField}
-              
+              deleteProblem={deleteProblem}
               />
   }
 

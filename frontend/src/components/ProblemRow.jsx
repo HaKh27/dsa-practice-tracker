@@ -1,7 +1,8 @@
 import EditableField from "./EditableField";
 import DatePicker from "./DatePicker";
 import DifficultyPicker from "./DifficultyPicker";
-function ProblemRow({problem, updateField}){
+function ProblemRow({problem, updateField, deleteProblem}){
+    
    
 
     return(
@@ -10,6 +11,7 @@ function ProblemRow({problem, updateField}){
         <EditableField id={problem.id} start={problem["topic"]} field={"topic"} updateField={updateField}/>
         <DifficultyPicker id={problem.id} start={problem["difficulty"]} updateField={updateField}/>
         <DatePicker id={problem.id} start={problem["last_reviewed"]} updateField={updateField}/>
+        <button onClick={() => deleteProblem(problem.id)}>Delete</button>
         </>
        
     )

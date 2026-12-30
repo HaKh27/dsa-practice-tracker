@@ -8,7 +8,7 @@ export const fakeProblems=[
 
 import ProblemRow from "./ProblemRow";
 
-function ProblemList({problems, updateField}){
+function ProblemList({problems, updateField, deleteProblem}){
     
     return(
         <ul>
@@ -16,6 +16,7 @@ function ProblemList({problems, updateField}){
                 <ProblemRow 
                     problem={p} 
                     updateField={updateField} 
+                    deleteProblem={deleteProblem}
                     key={p.id}>
                 </ProblemRow>
             )}

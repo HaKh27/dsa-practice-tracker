@@ -40,9 +40,12 @@ def get_problems():
 @app.route("/get-needs-review", methods=["GET"])
 def get_needs_review():
     conn=get_connection()
-    result= needs_review(conn)
-    data = [{"id":r[0],"name":r[1],"topic":r[2], "difficulty":r[3],"last_reviewed": r[4]} for r in result]
-    return jsonify(data)
+    try: 
+        result= needs_review(conn)
+        data = [{"id":r[0],"name":r[1],"topic":r[2], "difficulty":r[3],"last_reviewed": r[4]} for r in result]
+        return jsonify(data)
+    finally:
+        conn.close()
 
 @app.route("/delete-problem", methods=["DELETE"])
 def delete_problem():
@@ -55,7 +58,7 @@ def delete_problem():
         return jsonify({"message": "Problem delete succesfully"})# send a JSON response back
     finally:
         conn.close()
-        
+
 @app.route("/edit-topic", methods=["PUT"])
 def edit_topic():
     data=request.get_json()
@@ -156,4 +159,5 @@ def reviewed():
     
 
 if __name__=="__main__":
-    app.run(debug=True)  # starts the dev server, auto-reloads on code changes
+    # starts the dev server, auto-reloads on code changes
+    app.run(debug=True, port=5001)
