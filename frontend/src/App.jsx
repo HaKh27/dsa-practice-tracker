@@ -7,6 +7,7 @@ import AddProblem from './components/AddProblem'
 import SearchBar from './components/SearchBar'
 import FilterProblem from './components/FilterProblem'
 
+
 function App() {
   const[problems, setProblems]= useState([])
   const [loading, setLoading]= useState(true)
@@ -79,6 +80,15 @@ function App() {
     })
   }
 
+  function needsReview(){
+    fetch("/get-needs-review")
+        .then(res=>res.json())
+        .then(data=>
+        {
+          setProblems(data);
+        })
+  }
+    
   useEffect(()=>{
     loadProblems()
     
@@ -104,6 +114,7 @@ function App() {
       <AddProblem refreshProblems={loadProblems}/>
       <SearchBar searchProblem={searchProblem}/>
       <FilterProblem filterProblem={filterProblem} />
+      <button onClick={needsReview}>Needs review</button>
       <section id="center">
         {content}
       </section>
