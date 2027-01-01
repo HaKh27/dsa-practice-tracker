@@ -1,5 +1,6 @@
 import sqlite3
 from datetime import date, timedelta
+from datetime import datetime
 import os 
 from dotenv import load_dotenv
 import psycopg2
@@ -10,6 +11,8 @@ db_name= os.environ.get("DB_NAME")
 db_user= os.environ.get("DB_USER")
 db_password= os.environ.get("DB_PASSWORD")
 db_port= os.environ.get("DB_PORT", "5432")
+
+DIFFICULTY_WEIGHTS={"Easy":1, "Medium":2, "Hard":3 }
 
 
 def get_connection(db_name=None):
@@ -33,6 +36,21 @@ def update_field_sql(conn,id, field, value):
     cursor= conn.cursor()
     cursor.execute(query, (value,id))
     conn.commit()
+
+def filter_by_hardest_problem(conn):
+    cursor=conn.cursor()
+    cursor.execute(f"""
+        SELECT * FROM problems 
+     
+    """, )
+    results=cursor.fetchall()
+
+    for r in results: 
+        last_reviewed=r[4]
+        parsed = datetime.strptime(last_reviewed, "%Y-%m-%d").date()
+        days_since_reviewed= (date.today()-parsed).days
+
+
 
 
 def filter_by_difficulty(conn,value):
